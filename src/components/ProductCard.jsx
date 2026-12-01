@@ -53,7 +53,7 @@ export default function ProductCard({ product }) {
         </Link>
 
         <div className="pc-body">
-          {product.category && <p className="pc-category">{product.category}</p>}
+          <p className="pc-category">{product.category || product.type || '\u00A0'}</p>
           <Link to={`/product/${product._id}`} className="pc-title-link">
             <h3 className="pc-title">{product.name}</h3>
           </Link>
@@ -84,7 +84,7 @@ export default function ProductCard({ product }) {
       </div>
 
       <style>{`
-        .product-card { height: 100%; perspective: 1000px; --tilt-x: 0deg; --tilt-y: 0deg; --glare-x: 50%; --glare-y: 0%; }
+        .product-card { height: 100%; min-width: 0; perspective: 1000px; --tilt-x: 0deg; --tilt-y: 0deg; --glare-x: 50%; --glare-y: 0%; }
         .pc-inner {
           height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;
           background: linear-gradient(170deg, var(--black-card), var(--black-surface));
@@ -105,8 +105,8 @@ export default function ProductCard({ product }) {
         }
         .product-card:hover .pc-inner::after { opacity: 1; }
 
-        .pc-media { position: relative; display: block; padding-top: 118%; overflow: hidden; background: var(--black-surface); }
-        .pc-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease-out-expo), opacity 0.7s ease; }
+        .pc-media { position: relative; display: block; width: 100%; aspect-ratio: 5 / 6; height: auto; flex-shrink: 0; overflow: hidden; background: var(--black-surface); }
+        .pc-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; transition: transform 1.1s var(--ease-out-expo), opacity 0.7s ease; }
         .product-card:hover .pc-img-main { transform: scale(1.08); }
         .pc-img-alt { opacity: 0; transform: scale(1.06); }
         .product-card:hover .pc-img-alt { opacity: 1; transform: scale(1); }
@@ -140,15 +140,17 @@ export default function ProductCard({ product }) {
         }
         .product-card:hover .pc-quick { opacity: 1; transform: translate(-50%, 0); }
 
-        .pc-body { padding: 1.1rem 1.15rem 1.2rem; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 4; }
-        .pc-category { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
+        .pc-body { padding: 1.1rem 1.15rem 1.2rem; display: flex; flex-direction: column; flex: 1; min-width: 0; position: relative; z-index: 4; }
+        .pc-category { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.3rem; }
         .pc-title-link { text-decoration: none; }
         .pc-title {
           font-family: var(--font-heading); font-weight: 500; font-size: 1.08rem; color: var(--text-primary);
           margin-bottom: 0.7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color 0.3s ease;
         }
         .product-card:hover .pc-title { color: var(--gold-bright); }
-        .pc-variants { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+        .pc-variants { display: flex; gap: 0.4rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 0.9rem; padding: 2px 1px; }
+        .pc-variants::-webkit-scrollbar { display: none; }
+        .variant-btn { flex-shrink: 0; }
         .variant-btn {
           padding: 0.25rem 0.7rem; border-radius: 999px; cursor: pointer; font-size: 0.72rem;
           background: var(--black-surface); border: 1px solid var(--black-border); color: var(--text-muted);
@@ -166,14 +168,14 @@ export default function ProductCard({ product }) {
         .pc-add.is-added .pc-add-done { transform: none; opacity: 1; }
 
         @media (max-width: 768px) {
-          .pc-media { padding-top: 100%; }
+          .pc-media { aspect-ratio: 1 / 1; }
           .pc-title { font-size: 0.92rem; }
           .pc-body { padding: 0.8rem; }
           .pc-quick { display: none; }
         }
         @media (max-width: 480px) {
           .pc-inner { border-radius: var(--radius-lg); }
-          .pc-media { padding-top: 92%; }
+          .pc-media { aspect-ratio: 1 / 0.92; }
           .pc-title { font-size: 0.82rem; margin-bottom: 0.4rem; }
           .pc-body { padding: 0.6rem; }
           .pc-category { font-size: 0.55rem; letter-spacing: 0.15em; }

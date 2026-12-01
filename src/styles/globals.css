@@ -330,12 +330,14 @@ h1,h2,h3,h4,h5,h6 { font-family:var(--font-heading); color:var(--gold-pale); lin
 .section-surface { background:var(--black-surface); }
 
 /* ====== GRID ====== */
-.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
-.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
-.grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
-@media(max-width:1100px){ .grid-4{ grid-template-columns:repeat(3,1fr); } }
-@media(max-width:768px) { .grid-4,.grid-3{ grid-template-columns:repeat(2,1fr); } .section{ padding:3rem 0; } }
-@media(max-width:480px) { .grid-4,.grid-3,.grid-2{ grid-template-columns:repeat(2,1fr); gap:0.6rem; } .container{ padding:0 1rem; } .shop-body{ padding:1.25rem 1rem !important; } }
+/* minmax(0,1fr) keeps every column exactly equal: content (long names, big images) can never stretch a column */
+.grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; }
+.grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+.grid-4 { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.5rem; grid-auto-rows:1fr; }
+.grid-4 > * { min-width:0; }
+@media(max-width:1100px){ .grid-4{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:768px) { .grid-4,.grid-3{ grid-template-columns:repeat(2,minmax(0,1fr)); } .section{ padding:3rem 0; } }
+@media(max-width:480px) { .grid-4,.grid-3,.grid-2{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.6rem; } .container{ padding:0 1rem; } .shop-body{ padding:1.25rem 1rem !important; } }
 
 /* ====== BUTTONS ====== */
 @keyframes shimmer {

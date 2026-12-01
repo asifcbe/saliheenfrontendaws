@@ -106,9 +106,14 @@ export default function Footer() {
               <img src="https://razorpay.com/favicon.png" alt="Razorpay" />
               Secure payments by Razorpay
             </span>
-            <a href="https://thesolocompiler.com" target="_blank" rel="noreferrer">
-              Powered by <span>thesolocompiler.com</span>
-            </a>
+            <div className="footer-credit">
+              <a href="https://thesolocompiler.com" target="_blank" rel="noreferrer">
+                Powered by <span>thesolocompiler.com</span>
+              </a>
+              <a href="https://thesolocompiler.com" target="_blank" rel="noreferrer" className="footer-credit-cta">
+                Want a website like this? <strong>Get yours</strong> <FiArrowUpRight size={12} />
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -158,7 +163,7 @@ export default function Footer() {
         .footer-giant {
           margin: clamp(2.5rem, 6vw, 4rem) 0 0; text-align: center; white-space: nowrap; overflow: hidden;
           font-family: var(--font-display); font-weight: 600; letter-spacing: 0.06em; line-height: 0.9;
-          font-size: clamp(2.6rem, 9.5vw, 8.5rem);
+          font-size: clamp(1.6rem, 6.4vw, 6.2rem);
           background: linear-gradient(180deg, rgba(var(--accent-rgb),0.28), rgba(var(--accent-rgb),0.02) 85%);
           -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
           user-select: none;
@@ -169,6 +174,16 @@ export default function Footer() {
         .footer-bottom a span { color: var(--gold); }
         .footer-bottom a:hover span { text-decoration: underline; }
         .footer-bottom-right { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+        .footer-credit { display: flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+        .footer-bottom .footer-credit-cta {
+          display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem; color: var(--text-secondary);
+          padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb),0.25);
+          transition: all 0.4s var(--ease-out-expo);
+        }
+        .footer-credit-cta strong { color: var(--gold); font-weight: 600; }
+        .footer-credit-cta svg { color: var(--gold); transition: transform 0.4s var(--ease-out-expo); }
+        .footer-bottom .footer-credit-cta:hover { border-color: var(--gold); background: rgba(var(--accent-rgb),0.08); color: var(--gold-pale); }
+        .footer-credit-cta:hover svg { transform: translate(2px, -2px); }
         .footer-secure { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); font-size: 0.75rem; }
         .footer-secure svg { color: var(--gold); }
         .footer-secure img { height: 16px; opacity: 0.7; }
@@ -178,6 +193,7 @@ export default function Footer() {
           .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
           .footer-brand { grid-column: 1 / -1; }
           .footer-bottom { flex-direction: column; align-items: flex-start; }
+          .footer-credit { align-items: flex-start; }
         }
       `}</style>
     </footer>
