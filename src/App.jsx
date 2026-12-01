@@ -10,6 +10,7 @@ import AmbientBackground from './components/AmbientBackground';
 import Footer from './components/Footer';
 import CartSidebar from './components/CartSidebar';
 import ProtectedRoute from './components/ProtectedRoute';
+import ScrollExtras from './components/ScrollExtras';
 
 import Home from './pages/Home';
 import Shop from './pages/Shop';
@@ -70,7 +71,7 @@ function App() {
             </Route>
             <Route path="*" element={<MainLayout />} />
           </Routes>
-          <ToastContainer position="top-right" autoClose={3000} theme="dark" toastStyle={{ background: '#1a1a1a', color: '#f0e6c8', border: '1px solid #c9a84c' }} />
+          <ToastContainer position="top-right" autoClose={3000} theme="dark" />
         </CartProvider>
       </AuthProvider>
     </Router>
@@ -78,6 +79,7 @@ function App() {
 }
 
 function MainLayout() {
+  const location = useLocation();
   useEffect(() => {
     API.get('/api/settings').then(({ data }) => {
       const theme = data.theme || 'midnight-gold';
@@ -90,6 +92,8 @@ function MainLayout() {
       <AmbientBackground />
       <Navbar />
       <CartSidebar />
+      <ScrollExtras />
+      <div key={location.pathname} className="page-transition">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
@@ -106,6 +110,7 @@ function MainLayout() {
         <Route path="/terms-conditions" element={<TermsConditions />} />
         <Route path="/contactus" element={<ContactUs />} />
       </Routes>
+      </div>
       <Footer />
     </>
   );

@@ -29,15 +29,15 @@ export default function Login() {
   };
 
   return (
-    <div style={{ paddingTop: '70px', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, var(--black), var(--black-rich))' }}>
-      <div style={{ width: '100%', maxWidth: '420px', padding: '1.5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+    <div className="auth-shell">
+      <div style={{ width: '100%', maxWidth: '420px', padding: '2.5rem 1.5rem', position: 'relative' }}>
+        <div className="auth-head" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <div className="ornament">✦</div>
           <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '2rem', marginBottom: '0.5rem' }}>Welcome Back</h1>
           <p style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-accent)', fontStyle: 'italic' }}>Sign in to your account</p>
         </div>
 
-        <div style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-lg)', padding: '2rem', boxShadow: 'var(--shadow)' }}>
+        <div className="auth-card" style={{ padding: '2.25rem 2rem' }}>
           <form onSubmit={handleSubmit}>
             <div className="form-group">
               <label className="form-label">Email Address</label>
@@ -52,7 +52,7 @@ export default function Login() {
                 </button>
               </div>
             </div>
-            <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }} disabled={loading}>
+            <button type="submit" className="btn btn-primary btn-pill" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }} disabled={loading}>
               {loading ? <div className="spinner" style={{ width: '18px', height: '18px', borderWidth: '2px' }} /> : <><FiLogIn size={16} /> Sign In</>}
             </button>
           </form>

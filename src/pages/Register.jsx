@@ -29,14 +29,14 @@ export default function Register() {
   };
 
   return (
-    <div style={{ paddingTop: '70px', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, var(--black), var(--black-rich))' }}>
-      <div style={{ width: '100%', maxWidth: '440px', padding: '1.5rem' }}>
-        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+    <div className="auth-shell">
+      <div style={{ width: '100%', maxWidth: '440px', padding: '2.5rem 1.5rem', position: 'relative' }}>
+        <div className="auth-head" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
           <div className="ornament">✦</div>
           <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '2rem', marginBottom: '0.5rem' }}>Create Account</h1>
           <p style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-accent)', fontStyle: 'italic' }}>Join the world of Saliheen</p>
         </div>
-        <div style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-lg)', padding: '2rem', boxShadow: 'var(--shadow)' }}>
+        <div className="auth-card" style={{ padding: '2.25rem 2rem' }}>
           <form onSubmit={handleSubmit}>
             {[
               { name: 'name', label: 'Full Name', type: 'text', placeholder: 'Your name' },
@@ -50,7 +50,7 @@ export default function Register() {
                 <input type={f.type} name={f.name} value={form[f.name]} onChange={handleChange} className="form-control" placeholder={f.placeholder} required={f.name !== 'phone'} />
               </div>
             ))}
-            <button type="submit" className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }} disabled={loading}>
+            <button type="submit" className="btn btn-primary btn-pill" style={{ width: '100%', justifyContent: 'center', marginTop: '0.5rem' }} disabled={loading}>
               {loading ? <div className="spinner" style={{ width: '18px', height: '18px', borderWidth: '2px' }} /> : <><FiUserPlus size={16} /> Create Account</>}
             </button>
           </form>
