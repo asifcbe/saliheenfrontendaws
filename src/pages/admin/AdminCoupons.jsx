@@ -108,7 +108,7 @@ export default function AdminCoupons() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem' }}>
+      <div className="admin-page-head">
         <div>
           <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '1.8rem', marginBottom: '0.2rem' }}>Coupons</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{coupons.length} coupon{coupons.length !== 1 ? 's' : ''}</p>
@@ -128,7 +128,7 @@ export default function AdminCoupons() {
           <button onClick={openCreate} className="btn btn-primary"><FiPlus size={14} /> Create First Coupon</button>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 290px), 1fr))', gap: '1rem' }}>
           {coupons.map(c => {
             const expired = isExpired(c.expiryDate);
             const inactive = !c.isActive;

@@ -87,7 +87,7 @@ export default function AdminBranches() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem' }}>
+      <div className="admin-page-head">
         <div>
           <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '1.8rem', marginBottom: '0.2rem' }}>Branches</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{branches.length} location{branches.length !== 1 ? 's' : ''}</p>
@@ -107,7 +107,7 @@ export default function AdminBranches() {
           <button onClick={openCreate} className="btn btn-primary"><FiPlus size={14} /> Add First Branch</button>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '1rem' }}>
           {branches.map((b, idx) => (
             <div key={b._id} style={{
               background: 'var(--black-card)',

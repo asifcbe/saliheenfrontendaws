@@ -195,7 +195,7 @@ export default function AdminOrders() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+      <div className="admin-page-head">
         <div>
           <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '1.8rem', marginBottom: '0.2rem' }}>Orders</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{total} total order{total !== 1 ? 's' : ''}</p>
@@ -213,7 +213,7 @@ export default function AdminOrders() {
       </div>
 
       {/* Filters */}
-      <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+      <div className="admin-toolbar">
         <form onSubmit={e => { e.preventDefault(); setSearch(searchInput); setPage(1); }} style={{ display: 'flex', gap: '0.5rem', flex: 1, minWidth: '220px' }}>
           <div style={{ position: 'relative', flex: 1 }}>
             <FiSearch size={14} style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
@@ -224,16 +224,16 @@ export default function AdminOrders() {
             <button type="button" onClick={() => { setSearch(''); setSearchInput(''); }} className="btn btn-ghost btn-sm"><FiX size={13} /></button>
           )}
         </form>
-        <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value); setPage(1); }} className="form-control" style={{ width: 'auto', minWidth: '150px' }}>
+        <select value={statusFilter} onChange={e => { setStatusFilter(e.target.value); setPage(1); }} className="form-control" style={{ minWidth: '150px' }}>
           <option value="">All Statuses</option>
           {STATUS_OPTIONS.map(s => <option key={s} value={s} style={{ textTransform: 'capitalize' }}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
         </select>
       </div>
 
       {/* Table */}
-      <div style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-xl)', overflow: 'hidden' }}>
-        <div style={{ overflowX: 'auto' }}>
-          <table className="data-table">
+      <div className="admin-table-card" style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-xl)', overflow: 'hidden' }}>
+        <div className="admin-table-wrap">
+          <table className="data-table admin-table">
             <thead>
               <tr>
                 <th style={{ width: '40px', textAlign: 'center' }}>
@@ -252,26 +252,29 @@ export default function AdminOrders() {
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={9} style={{ textAlign: 'center', padding: '3rem' }}><div className="spinner" style={{ margin: '0 auto' }} /></td></tr>
+                <tr><td colSpan={9} className="cell-full" style={{ textAlign: 'center', padding: '3rem' }}><div className="spinner" style={{ margin: '0 auto' }} /></td></tr>
               ) : orders.map(o => (
                 <tr key={o._id} style={{ background: selectedIds.has(o._id) ? 'rgba(201,168,76,0.06)' : undefined }}>
-                  <td style={{ textAlign: 'center' }}>
+                  <td className="cell-check" style={{ textAlign: 'center' }}>
                     <input
                       type="checkbox"
+                      aria-label={`Select order ${o.orderId}`}
                       checked={selectedIds.has(o._id)}
                       onChange={() => toggleSelect(o._id)}
                       style={{ accentColor: 'var(--gold)', width: '15px', height: '15px', cursor: 'pointer' }}
                     />
                   </td>
-                  <td style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '0.78rem', letterSpacing: '0.03em' }}>{o.orderId}</td>
-                  <td>
+                  <td data-label="Order" className="cell-title" style={{ color: 'var(--gold)', fontWeight: 600, fontSize: '0.78rem', letterSpacing: '0.03em' }}>{o.orderId}</td>
+                  <td data-label="Customer">
+                    <div>
                     <p style={{ fontWeight: 500, fontSize: '0.85rem' }}>{o.customerInfo?.name}</p>
                     <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{o.customerInfo?.phone}</p>
+                    </div>
                   </td>
-                  <td style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{o.items?.length}</td>
-                  <td style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.9rem' }}>₹{o.total?.toLocaleString()}</td>
-                  <td>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                  <td data-label="Items" style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>{o.items?.length}</td>
+                  <td data-label="Total" style={{ color: 'var(--gold)', fontWeight: 700, fontSize: '0.9rem' }}>₹{o.total?.toLocaleString()}</td>
+                  <td data-label="Payment">
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: '0.25rem' }}>
                       <span className={`badge ${o.paymentStatus === 'paid' ? 'badge-success' : o.paymentStatus === 'failed' ? 'badge-danger' : 'badge-warning'}`}>
                         {o.paymentMethod === 'cod' ? 'COD' : 'Online'}
                       </span>
@@ -280,19 +283,19 @@ export default function AdminOrders() {
                       </span>
                     </div>
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <select value={o.orderStatus} onChange={e => updateStatus(o._id, 'orderStatus', e.target.value)} style={{
                       background: `${statusColors[o.orderStatus]}18`,
                       color: statusColors[o.orderStatus],
                       border: `1px solid ${statusColors[o.orderStatus]}55`,
-                      borderRadius: 'var(--radius)', padding: '0.3rem 0.5rem',
+                      borderRadius: 'var(--radius)', padding: '0.4rem 0.5rem', minHeight: '36px',
                       fontSize: '0.75rem', cursor: 'pointer', fontWeight: 600
                     }}>
                       {STATUS_OPTIONS.map(s => <option key={s} value={s} style={{ background: 'var(--black-surface)', color: 'var(--text-primary)' }}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
                     </select>
                   </td>
-                  <td style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{new Date(o.createdAt).toLocaleDateString('en-IN')}</td>
-                  <td>
+                  <td data-label="Date" style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{new Date(o.createdAt).toLocaleDateString('en-IN')}</td>
+                  <td data-label="" className="cell-actions">
                     <div style={{ display: 'flex', gap: '0.35rem' }}>
                       <button onClick={() => setSelectedOrder(o)} className="btn btn-ghost btn-sm" style={{ padding: '0.4rem' }} title="View"><FiEye size={13} /></button>
                       <button onClick={() => deleteOrder(o._id)} className="btn btn-danger btn-sm" style={{ padding: '0.4rem' }} title="Delete"><FiTrash2 size={13} /></button>
@@ -329,10 +332,10 @@ export default function AdminOrders() {
       {/* Order Detail Panel */}
       {selectedOrder && (
         <div style={{ position: 'fixed', inset: 0, zIndex: 500, display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end', background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(5px)' }}>
-          <div style={{ width: '100%', maxWidth: '500px', height: '100vh', overflowY: 'auto', background: 'var(--black-card)', borderLeft: '1px solid var(--black-border)', padding: '0', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ width: '100%', maxWidth: '500px', height: '100dvh', overflowY: 'auto', background: 'var(--black-card)', borderLeft: '1px solid var(--black-border)', padding: '0', display: 'flex', flexDirection: 'column' }}>
 
             {/* Panel Header */}
-            <div style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--black-border)', background: 'var(--black-surface)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 1 }}>
+            <div className="admin-panel-head" style={{ padding: '1.25rem 1.5rem', borderBottom: '1px solid var(--black-border)', background: 'var(--black-surface)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 1 }}>
               <div>
                 <p style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '1rem' }}>{selectedOrder.orderId}</p>
                 <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>{new Date(selectedOrder.createdAt).toLocaleString('en-IN')}</p>
@@ -343,7 +346,7 @@ export default function AdminOrders() {
               </div>
             </div>
 
-            <div style={{ padding: '1.5rem', flex: 1 }}>
+            <div className="admin-panel-body" style={{ padding: '1.5rem', flex: 1, paddingBottom: 'calc(1.5rem + env(safe-area-inset-bottom))' }}>
               {/* Customer */}
               <div style={{ background: 'var(--black-surface)', borderRadius: 'var(--radius-lg)', padding: '1.1rem', marginBottom: '1rem', border: '1px solid var(--black-border)' }}>
                 <p style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.6rem' }}>Customer & Delivery</p>
@@ -442,7 +445,7 @@ export default function AdminOrders() {
             <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem', lineHeight: 1.7, fontSize: '0.9rem' }}>
               This will <strong style={{ color: 'var(--danger)' }}>permanently delete</strong> all orders and customer data from the database. This action cannot be undone.
             </p>
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+            <div className="admin-confirm-actions" style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
               <button onClick={() => setShowResetConfirm(false)} className="btn btn-ghost btn-lg">Cancel</button>
               <button onClick={resetAllOrders} className="btn btn-danger btn-lg" disabled={resetting}>
                 {resetting ? 'Deleting…' : 'Yes, Reset All'}

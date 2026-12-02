@@ -215,7 +215,7 @@ export default function AdminSettings() {
               maxHeight: '420px', overflowY: 'auto', border: '1px solid var(--black-border)',
               borderRadius: 'var(--radius)', padding: '0.25rem 0.75rem'
             }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+              <table className="state-charges" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                 <thead>
                   <tr style={{ position: 'sticky', top: 0, background: 'var(--black-card)', zIndex: 1 }}>
                     <th style={{ textAlign: 'left', padding: '0.6rem 0.4rem', color: 'var(--text-muted)', fontWeight: 500, fontSize: '0.75rem' }}>State / UT</th>
@@ -226,19 +226,21 @@ export default function AdminSettings() {
                 <tbody>
                   {INDIAN_STATES.map(state => (
                     <tr key={state} style={{ borderTop: '1px solid var(--black-border)' }}>
-                      <td style={{ padding: '0.4rem', color: 'var(--text-secondary)' }}>{state}</td>
-                      <td style={{ padding: '0.4rem' }}>
+                      <td className="sc-state" style={{ padding: '0.4rem', color: 'var(--text-secondary)' }}>{state}</td>
+                      <td data-label="Shipping ₹" style={{ padding: '0.4rem' }}>
                         <input
-                          type="number" min="0"
+                          type="number" min="0" inputMode="numeric"
+                          aria-label={`Shipping charge for ${state}`}
                           placeholder={String(settings.shippingChargeDefault ?? 0)}
                           value={settings.shippingCharges?.[state] ?? ''}
                           onChange={e => handleStateChargeChange('shippingCharges', state, e.target.value)}
                           className="form-control" style={{ padding: '0.4rem 0.6rem' }}
                         />
                       </td>
-                      <td style={{ padding: '0.4rem' }}>
+                      <td data-label="COD ₹" style={{ padding: '0.4rem' }}>
                         <input
-                          type="number" min="0"
+                          type="number" min="0" inputMode="numeric"
+                          aria-label={`COD charge for ${state}`}
                           placeholder={String(settings.codChargeDefault ?? 100)}
                           value={settings.codCharges?.[state] ?? ''}
                           onChange={e => handleStateChargeChange('codCharges', state, e.target.value)}
@@ -277,7 +279,7 @@ export default function AdminSettings() {
           <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1.25rem' }}>
             Choose a colour theme for your storefront. Changes apply instantly after saving.
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 140px), 1fr))', gap: '0.75rem' }}>
             {[
               { id: 'midnight-gold',  label: 'Midnight Gold',   swatch: ['#c9a84c', '#8b6914', '#080808'] },
               { id: 'royal-emerald',  label: 'Royal Emerald',   swatch: ['#00b894', '#007a62', '#080808'] },

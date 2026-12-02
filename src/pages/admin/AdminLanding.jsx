@@ -94,7 +94,7 @@ export default function AdminLanding() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.75rem' }}>
+      <div className="admin-page-head">
         <div>
           <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '1.8rem', marginBottom: '0.2rem' }}>Landing Page</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Manage your homepage content</p>
@@ -124,8 +124,8 @@ export default function AdminLanding() {
           {content.carouselImages.length === 0 ? (
             <p style={{ color: 'var(--text-muted)', fontSize: '0.83rem', padding: '0.5rem 0' }}>No slides yet — upload your first one below.</p>
           ) : content.carouselImages.map(img => (
-            <div key={img._id} style={{ flexShrink: 0, position: 'relative', width: '170px' }}>
-              <img src={getImageUrl(img.url)} alt={img.alt} style={{ width: '170px', height: '105px', objectFit: 'cover', borderRadius: 'var(--radius)', border: '1px solid var(--black-border)', display: 'block' }} />
+            <div key={img._id} style={{ flexShrink: 0, position: 'relative', width: 'min(170px, 42vw)' }}>
+              <img src={getImageUrl(img.url)} alt={img.alt} style={{ width: '100%', aspectRatio: '170 / 105', height: 'auto', objectFit: 'cover', borderRadius: 'var(--radius)', border: '1px solid var(--black-border)', display: 'block' }} />
               <p style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.3rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{img.caption || '(no caption)'}</p>
               <button onClick={() => handleDeleteCarousel(img._id)} style={{ position: 'absolute', top: '-7px', right: '-7px', width: '22px', height: '22px', borderRadius: '50%', background: 'var(--danger)', border: 'none', cursor: 'pointer', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 700 }}>×</button>
             </div>

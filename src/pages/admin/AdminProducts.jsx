@@ -80,15 +80,15 @@ export default function AdminProducts() {
 
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+      <div className="admin-page-head">
         <h1 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '1.8rem' }}>Products</h1>
         <button onClick={openCreate} className="btn btn-primary btn-sm"><FiPlus size={16} /> Add Product</button>
       </div>
 
       {loading ? <div className="loading-overlay"><div className="spinner" /></div> : (
-        <div style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+        <div className="admin-table-card" style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden' }}>
+          <div className="admin-table-wrap">
+            <table className="admin-table products-table" style={{ fontSize: '0.85rem' }}>
               <thead>
                 <tr style={{ background: 'var(--black-surface)', borderBottom: '1px solid var(--black-border)' }}>
                   {['Image', 'Name', 'Type', 'Variants', 'Featured', 'Status', 'Actions'].map(h => (
@@ -99,24 +99,24 @@ export default function AdminProducts() {
               <tbody>
                 {products.map(p => (
                   <tr key={p._id} style={{ borderBottom: '1px solid var(--black-border)' }}>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                    <td data-label="" className="c-img" style={{ padding: '0.75rem 1rem' }}>
                       <img src={getImageUrl(p.images?.[0])} alt={p.name} style={{ width: '44px', height: '44px', objectFit: 'cover', borderRadius: 'var(--radius)', border: '1px solid var(--black-border)' }} onError={handleImageError} />
                     </td>
-                    <td style={{ padding: '0.75rem 1rem', fontWeight: 500 }}>{p.name}</td>
-                    <td style={{ padding: '0.75rem 1rem' }}><span className="badge badge-gold" style={{ textTransform: 'capitalize' }}>{p.type}</span></td>
-                    <td style={{ padding: '0.75rem 1rem', color: 'var(--text-secondary)' }}>
+                    <td data-label="Name" className="c-name" style={{ padding: '0.75rem 1rem', fontWeight: 600 }}>{p.name}</td>
+                    <td data-label="Type" className="c-meta" style={{ padding: '0.75rem 1rem' }}><span className="badge badge-gold" style={{ textTransform: 'capitalize' }}>{p.type}</span></td>
+                    <td data-label="Sizes" className="c-meta c-sizes" style={{ padding: '0.75rem 1rem', color: 'var(--text-secondary)' }}>
                       {p.variants?.map(v => `${v.ml}ml`).join(', ')}
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
-                      {p.featured ? <span className="badge badge-gold">Yes</span> : <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>—</span>}
+                    <td data-label="Featured" className={`c-meta ${p.featured ? '' : 'c-empty'}`} style={{ padding: '0.75rem 1rem' }}>
+                      {p.featured ? <span className="badge badge-gold">★ Featured</span> : <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>—</span>}
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                    <td data-label="Status" className="c-meta" style={{ padding: '0.75rem 1rem' }}>
                       <span className={`badge ${p.isActive ? 'badge-success' : 'badge-danger'}`}>{p.isActive ? 'Active' : 'Inactive'}</span>
                     </td>
-                    <td style={{ padding: '0.75rem 1rem' }}>
+                    <td data-label="" className="cell-actions c-actions" style={{ padding: '0.75rem 1rem' }}>
                       <div style={{ display: 'flex', gap: '0.4rem' }}>
-                        <button onClick={() => openEdit(p)} className="btn btn-ghost btn-sm" style={{ padding: '0.4rem' }}><FiEdit2 size={14} /></button>
-                        <button onClick={() => handleDelete(p._id)} className="btn btn-danger btn-sm" style={{ padding: '0.4rem' }}><FiTrash2 size={14} /></button>
+                        <button onClick={() => openEdit(p)} className="btn btn-ghost btn-sm" style={{ padding: '0.4rem' }} aria-label={`Edit ${p.name}`}><FiEdit2 size={14} /></button>
+                        <button onClick={() => handleDelete(p._id)} className="btn btn-danger btn-sm" style={{ padding: '0.4rem' }} aria-label={`Delete ${p.name}`}><FiTrash2 size={14} /></button>
                       </div>
                     </td>
                   </tr>
@@ -130,20 +130,20 @@ export default function AdminProducts() {
 
       {/* Modal */}
       {showForm && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 500, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', background: 'rgba(0,0,0,0.8)', backdropFilter: 'blur(4px)', padding: '2rem', overflowY: 'auto' }}>
-          <div style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '700px', padding: '2rem' }}>
+        <div className="admin-modal-overlay" style={{ position: 'fixed', inset: 0, zIndex: 500, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)', padding: '2rem', overflowY: 'auto' }}>
+          <div className="admin-modal-box" style={{ background: 'var(--black-card)', border: '1px solid var(--black-border)', borderRadius: 'var(--radius-lg)', width: '100%', maxWidth: '700px', padding: '2rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
               <h2 style={{ fontFamily: 'var(--font-heading)', color: 'var(--gold)', fontSize: '1.3rem' }}>{editing ? 'Edit Product' : 'New Product'}</h2>
               <button onClick={() => setShowForm(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)' }}><FiX size={20} /></button>
             </div>
 
             <form onSubmit={handleSave}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-                <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+              <div className="admin-form-grid">
+                <div className="form-group span-2">
                   <label className="form-label">Product Name *</label>
                   <input name="name" value={form.name} onChange={handleChange} className="form-control" required />
                 </div>
-                <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+                <div className="form-group span-2">
                   <label className="form-label">Description *</label>
                   <textarea name="description" value={form.description} onChange={handleChange} className="form-control" rows={3} required />
                 </div>
@@ -158,11 +158,11 @@ export default function AdminProducts() {
                   <label className="form-label">Category</label>
                   <input name="category" value={form.category} onChange={handleChange} className="form-control" placeholder="e.g. Floral, Woody..." />
                 </div>
-                <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+                <div className="form-group span-2">
                   <label className="form-label">Tags (comma-separated)</label>
                   <input name="tags" value={form.tags} onChange={handleChange} className="form-control" placeholder="oud, rose, musk..." />
                 </div>
-                <div style={{ display: 'flex', gap: '1.5rem', gridColumn: '1 / -1' }}>
+                <div className="span-2" style={{ display: 'flex', gap: '0.75rem 1.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
                   <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
                     <input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} style={{ accentColor: 'var(--gold)', width: '16px', height: '16px' }} />
                     Featured Product
@@ -181,18 +181,18 @@ export default function AdminProducts() {
                   <button type="button" onClick={addVariant} className="btn btn-ghost btn-sm"><FiPlus size={13} /> Add Size</button>
                 </div>
                 {form.variants.map((v, i) => (
-                  <div key={i} style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', marginBottom: '0.5rem' }}>
-                    <div style={{ position: 'relative', flex: 1 }}>
+                  <div key={i} className="variant-row">
+                    <div style={{ position: 'relative' }}>
                       <input type="number" value={v.ml} onChange={e => updateVariant(i, 'ml', e.target.value)} className="form-control" placeholder="ML" min="1" />
                       <span style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: '0.8rem', pointerEvents: 'none' }}>ml</span>
                     </div>
-                    <div style={{ position: 'relative', flex: 1 }}>
+                    <div style={{ position: 'relative' }}>
                       <span style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', fontSize: '0.85rem' }}>₹</span>
                       <input type="number" value={v.price} onChange={e => updateVariant(i, 'price', e.target.value)} className="form-control" style={{ paddingLeft: '1.75rem' }} placeholder="Price" min="0" />
                     </div>
-                    <input type="number" value={v.stock} onChange={e => updateVariant(i, 'stock', e.target.value)} className="form-control" style={{ flex: 1 }} placeholder="Stock" min="0" />
+                    <input type="number" value={v.stock} onChange={e => updateVariant(i, 'stock', e.target.value)} className="form-control variant-stock" placeholder="Stock" min="0" />
                     {form.variants.length > 1 && (
-                      <button type="button" onClick={() => removeVariant(i)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)' }}><FiX size={16} /></button>
+                      <button type="button" onClick={() => removeVariant(i)} className="variant-remove" aria-label="Remove size" style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--danger)' }}><FiX size={16} /></button>
                     )}
                   </div>
                 ))}
@@ -217,7 +217,7 @@ export default function AdminProducts() {
                 </label>
               </div>
 
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
+              <div className="admin-modal-actions" style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end', marginTop: '1.5rem' }}>
                 <button type="button" onClick={() => setShowForm(false)} className="btn btn-ghost">Cancel</button>
                 <button type="submit" className="btn btn-primary" disabled={saving}>
                   {saving ? 'Saving...' : editing ? 'Update Product' : 'Create Product'}
